@@ -6,9 +6,11 @@
 // 환경 변수 로드 (dotenv 사용 시)
 // require('dotenv').config();
 
-// 환경 변수 설정 (로컬 테스트용)
+// 환경 변수 설정 (기본: 정규 도메인 https://pflowmoney.com)
 // 로컬에서 테스트하려면: PFLOW_BASE_URL=http://localhost:3000
-const baseUrl = "https://pflow.keywordegg.com";
+const baseUrl = (
+  process.env.PFLOW_BASE_URL || "https://pflowmoney.com"
+).replace(/\/$/, "");
 
 const accounts = [
   {
@@ -1026,6 +1028,10 @@ async function main() {
   });
 
   console.log("\n" + "=".repeat(60));
+
+  if (results.length > 0 && successCount === 0) {
+    throw new Error(`모든 계정 게시 실패 (실패 ${failCount}건)`);
+  }
 }
 
 // Lambda 핸들러로 사용할 때
