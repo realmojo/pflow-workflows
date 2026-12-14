@@ -1,12 +1,13 @@
 name: 네이버 카페 자동 게시
 
 on:
-  schedule:
-    # 매일 오전 06시 00분 (한국 시간, KST)
-    # GitHub Actions는 UTC 기준이므로, KST 06:00 = UTC 21:00
-    # cron 형식: 분 시 일 월 요일
-    - cron: "0 21 * * *"
-  workflow_dispatch: # 수동 실행도 가능하도록
+  # GitHub Actions 무료 schedule 큐가 5~14시간씩 지연(오후 6~7시 실행)되는 문제를 피하기 위해
+  # 로컬 Mac launchd(com.pflow.naver-cafe-dispatch)가 매일 오전 07:00 KST에 workflow_dispatch로 즉시 실행합니다.
+  workflow_dispatch:
+
+concurrency:
+  group: naver-cafe-auto-post
+  cancel-in-progress: false
 
 jobs:
   auto-post:
